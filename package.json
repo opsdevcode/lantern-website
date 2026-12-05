@@ -1,0 +1,14 @@
+{
+  "private": true,
+  "scripts": {
+    "build": "node scripts/write-build-provenance.mjs",
+    "test": "node --test tests/site.test.mjs",
+    "test:a11y": "node scripts/run-axe.mjs",
+    "screenshots": "node scripts/capture-screenshots.mjs",
+    "verify:production": "node scripts/verify-production.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "playwright": "^1.49.1"
+  }
+}

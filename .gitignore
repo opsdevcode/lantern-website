@@ -2,3 +2,5 @@
 node_modules/
 proof/
 .netlify/
+public/build-provenance.json
+screenshots/

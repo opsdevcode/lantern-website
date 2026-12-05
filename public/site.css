@@ -59,8 +59,8 @@
   --muted: #5c615a;
   --rule: #c9c2b3;
   --rule-strong: #8f8778;
-  --accent: #9a6b2f;
-  --accent-hover: #7d5524;
+  --accent: #7a5324;
+  --accent-hover: #654419;
   --wash: #f0e6d4;
   --family: #2b5f9e;
   --radius: 2px;
@@ -183,6 +183,13 @@ nav a:hover {
 }
 nav a[aria-current="page"] {
   color: var(--accent);
+}
+nav a.host-link {
+  font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.82rem;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--family);
 }
 
 .family {
@@ -341,11 +348,45 @@ footer.site a {
   max-width: 42rem;
 }
 
-svg.diagram {
+.frame {
+  border: 1px solid var(--rule);
+  background: var(--elevated);
+  border-radius: var(--radius);
+}
+.hero-aside {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+.hero-figure {
+  padding: 0.75rem;
+}
+.hero-figure img,
+.diagram-figure img {
+  display: block;
   width: 100%;
   height: auto;
-  background: var(--elevated);
-  border: 1px solid var(--rule);
+}
+.caption {
+  margin: 0.75rem 0 0;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.trust {
+  margin: 0.75rem 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.diagram-figure {
+  margin: 1.25rem 0;
+  padding: 0.5rem;
+}
+footer .footer-links {
+  margin: 0.5rem 0 0;
+  font-size: 0.85rem;
 }
 
 main.wrap {
