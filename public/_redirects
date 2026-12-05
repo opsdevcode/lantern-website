@@ -1,7 +1,8 @@
 /technology  /technology.html  200
 /use-cases  /use-cases.html  200
 /labs  /labs.html  200
-/roadmap  /roadmap.html  200
+/roadmap  /404.html  404
+/roadmap.html  /404.html  404
 /research  /research.html  200
 /integrations  /integrations.html  200
 /early-access  /early-access.html  200

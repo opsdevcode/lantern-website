@@ -14,7 +14,6 @@ This repository is the site only. It does not contain model code, weights, train
 - `/technology`
 - `/use-cases`
 - `/labs` fixture demonstration
-- `/roadmap`
 - `/research`
 - `/integrations`
 - `/early-access`
