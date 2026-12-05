@@ -3,16 +3,15 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
 
 const root = 'public'
-const pages = readdirSync(root).filter((name) => name.endsWith('.html'))
+const pages = readdirSync(root).filter((name) => name.endsWith('.html') && name !== '404.html')
 const read = (name) => readFileSync(`${root}/${name}`, 'utf8')
 
-test('publishes the nine public pages', () => {
+test('publishes the eight public pages', () => {
   for (const name of [
     'index.html',
     'technology.html',
     'use-cases.html',
     'labs.html',
-    'roadmap.html',
     'research.html',
     'integrations.html',
     'early-access.html',
@@ -20,6 +19,7 @@ test('publishes the nine public pages', () => {
   ]) {
     assert.ok(pages.includes(name), name)
   }
+  assert.ok(!pages.includes('roadmap.html'), 'roadmap.html must not be published')
 })
 
 test('active pages use Lantern and do not revive JULES', () => {
@@ -27,6 +27,15 @@ test('active pages use Lantern and do not revive JULES', () => {
   assert.match(body, /Intelligence beyond the code/)
   assert.doesNotMatch(body, /JULES/)
   assert.doesNotMatch(body, /jules\.opsdevco\.de/)
+})
+
+test('public pages omit roadmap links and roadmap prose', () => {
+  const body = pages.map((name) => read(name)).join('\n')
+  assert.doesNotMatch(body, /href="\/roadmap"/i)
+  assert.doesNotMatch(body, /public roadmap/i)
+  assert.doesNotMatch(body, /Active development/i)
+  const sitemap = readFileSync(`${root}/sitemap.xml`, 'utf8')
+  assert.doesNotMatch(sitemap, /roadmap/i)
 })
 
 test('labs stay a fixture and the host draft blocks forms', () => {
@@ -49,10 +58,12 @@ test('canonical hostname is lantern.opsdevco.de', () => {
 test('navigation uses pretty paths that the redirect file serves', () => {
   const home = read('index.html')
   const redirects = readFileSync('public/_redirects', 'utf8')
-  for (const path of ['/technology', '/use-cases', '/labs', '/roadmap', '/research', '/integrations', '/early-access', '/faq']) {
+  for (const path of ['/technology', '/use-cases', '/labs', '/research', '/integrations', '/early-access', '/faq']) {
     assert.match(home, new RegExp(`href="${path}"`))
     assert.match(redirects, new RegExp(`${path}  ${path}.html  200`))
   }
+  assert.match(redirects, /\/roadmap  \/404\.html  404/)
+  assert.match(redirects, /\/roadmap\.html  \/404\.html  404/)
   assert.match(home, /data-website-id="6c6e827e-317a-49ba-a2ab-fbac63ef7b6b"/)
   assert.match(readFileSync('netlify.toml', 'utf8'), /publish = "public"/)
 })

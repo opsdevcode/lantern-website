@@ -17,8 +17,12 @@
   status = 200
 [[redirects]]
   from = "/roadmap"
-  to = "/roadmap.html"
-  status = 200
+  to = "/404.html"
+  status = 404
+[[redirects]]
+  from = "/roadmap.html"
+  to = "/404.html"
+  status = 404
 [[redirects]]
   from = "/research"
   to = "/research.html"

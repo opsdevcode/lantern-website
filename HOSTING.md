@@ -13,7 +13,7 @@ Status: source is in opsdevcode/lantern-website. No DNS change. No TLS issuance.
 
 - Same static host pattern as other OpsDevCode product sites.
 - Publish this directory. Ignore HOSTING.md if the host would serve it.
-- Pretty URLs: /technology -> /technology.html (same for use-cases, labs, roadmap, research, integrations, early-access, faq).
+- Pretty URLs: /technology -> /technology.html (same for use-cases, labs, research, integrations, early-access, faq). /roadmap and /roadmap.html return 404.
 - Security headers: nosniff, frame-ancestors 'none', referrer-policy strict-origin-when-cross-origin.
 - No new analytics collector. Reuse the company property only after the founder names the existing ID. Do not add a second snippet.
 
