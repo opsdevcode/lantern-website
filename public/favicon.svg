@@ -1,8 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" fill="#10140f"/>
-  <g fill="none" stroke="#e2a13a" stroke-width="1.5">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Lantern">
+  <rect width="32" height="32" fill="#F3EFE6"/>
+  <g fill="none" stroke="#9A6B2F" stroke-width="1.5" stroke-linecap="square">
     <path d="M8 7 H24"/>
     <path d="M8 25 H24"/>
     <path d="M16 7 V25"/>
+    <path d="M12 12 H20"/>
+    <path d="M12 20 H20"/>
   </g>
 </svg>

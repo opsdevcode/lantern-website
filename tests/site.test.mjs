@@ -49,6 +49,14 @@ test('labs stay a fixture and the host draft blocks forms', () => {
   assert.doesNotMatch(labs, /<script>/)
 })
 
+test('visual system matches OpsDevCode product sites', () => {
+  const css = readFileSync(`${root}/site.css`, 'utf8')
+  const home = read('index.html')
+  assert.match(css, /--paper:\s*#f3efe6/i)
+  assert.match(css, /IBM Plex Sans/)
+  assert.match(home, /mark-lantern\.svg/)
+})
+
 test('canonical hostname is lantern.opsdevco.de', () => {
   const home = read('index.html')
   assert.match(home, /https:\/\/lantern\.opsdevco\.de\//)
