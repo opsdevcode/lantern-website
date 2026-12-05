@@ -1,6 +1,42 @@
-# Draft only. Do not link this site or apply DNS until the founder authorizes it.
+# Publish directory is this repo root. Do not deploy or attach DNS until authorized.
+# Analytics: do not add a second Umami website. When the founder confirms the
+# existing opsdevco.de website id, add that one script and extend script-src
+# and connect-src to https://analytics.opsdevco.de. Leave the script out until then.
 [build]
   publish = "."
+
+[[redirects]]
+  from = "/technology"
+  to = "/technology.html"
+  status = 200
+[[redirects]]
+  from = "/use-cases"
+  to = "/use-cases.html"
+  status = 200
+[[redirects]]
+  from = "/labs"
+  to = "/labs.html"
+  status = 200
+[[redirects]]
+  from = "/roadmap"
+  to = "/roadmap.html"
+  status = 200
+[[redirects]]
+  from = "/research"
+  to = "/research.html"
+  status = 200
+[[redirects]]
+  from = "/integrations"
+  to = "/integrations.html"
+  status = 200
+[[redirects]]
+  from = "/early-access"
+  to = "/early-access.html"
+  status = 200
+[[redirects]]
+  from = "/faq"
+  to = "/faq.html"
+  status = 200
 
 [[headers]]
   for = "/*"
@@ -8,4 +44,5 @@
     X-Content-Type-Options = "nosniff"
     X-Frame-Options = "DENY"
     Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
     Content-Security-Policy = "default-src 'self'; style-src 'self'; img-src 'self'; script-src 'self'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'"

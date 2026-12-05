@@ -1,7 +1,6 @@
 # lantern.opsdevco.de — hosting plan (do not apply)
 
-Status: review artifact. No DNS change. No TLS issuance. No production deploy.
-Repository opsdevcode/lantern-website does not exist. Founder creates it before any host project.
+Status: source is in opsdevcode/lantern-website. No DNS change. No TLS issuance. No production deploy until a separate authorization.
 
 ## Canonical
 

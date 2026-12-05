@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lantern.opsdevco.de/sitemap.xml

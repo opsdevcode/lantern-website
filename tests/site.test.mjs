@@ -40,3 +40,13 @@ test('canonical hostname is lantern.opsdevco.de', () => {
   const home = readFileSync('index.html', 'utf8')
   assert.match(home, /https:\/\/lantern\.opsdevco\.de\//)
 })
+
+test('navigation uses pretty paths that the redirect file serves', () => {
+  const home = readFileSync('index.html', 'utf8')
+  const redirects = readFileSync('_redirects', 'utf8')
+  for (const path of ['/technology', '/use-cases', '/labs', '/roadmap', '/research', '/integrations', '/early-access', '/faq']) {
+    assert.match(home, new RegExp(`href="${path}"`))
+    assert.match(redirects, new RegExp(`${path}  ${path}.html  200`))
+  }
+  assert.doesNotMatch(home, /analytics\.opsdevco\.de/)
+})
