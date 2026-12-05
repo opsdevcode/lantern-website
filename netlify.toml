@@ -1,9 +1,7 @@
-# Publish directory is this repo root. Do not deploy or attach DNS until authorized.
-# Analytics: do not add a second Umami website. When the founder confirms the
-# existing opsdevco.de website id, add that one script and extend script-src
-# and connect-src to https://analytics.opsdevco.de. Leave the script out until then.
+# Publish only public/. Tests, docs, and CI stay off the site.
+# Analytics uses the existing Umami website id. Hostname is the page URL.
 [build]
-  publish = "."
+  publish = "public"
 
 [[redirects]]
   from = "/technology"
@@ -45,4 +43,4 @@
     X-Frame-Options = "DENY"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
-    Content-Security-Policy = "default-src 'self'; style-src 'self'; img-src 'self'; script-src 'self'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'"
+    Content-Security-Policy = "default-src 'self'; style-src 'self'; img-src 'self'; script-src 'self' https://analytics.opsdevco.de; connect-src 'self' https://analytics.opsdevco.de; base-uri 'self'; form-action 'none'; frame-ancestors 'none'"
