@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interactive labs — Lantern</title>
+  <meta name="description" content="Fixture-based Lantern lab. Sample evidence only. Not a live model and not a performance demonstration.">
+  <link rel="canonical" href="https://lantern.opsdevco.de/labs">
+  <meta property="og:title" content="Lantern labs — fixture demonstration">
+  <meta property="og:description" content="Labeled sample evidence. Not a model run.">
+  <meta property="og:image" content="https://lantern.opsdevco.de/og.svg">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site"><div class="wrap bar"><a class="brand" href="index.html">Lantern<small>OpsDevCode · engineering intelligence</small></a>
+  <nav aria-label="Primary"><a href="index.html">Home</a><a href="technology.html">Technology</a><a href="use-cases.html">Use cases</a><a href="labs.html" aria-current="page">Labs</a><a href="roadmap.html">Roadmap</a><a href="research.html">Research</a><a href="integrations.html">Integrations</a><a href="early-access.html">Early access</a><a href="faq.html">FAQ</a></nav></div></header>
+  <main id="main" class="wrap">
+    <p class="kicker">Interactive lab</p>
+    <h1>Fixture demonstration</h1>
+    <p class="note">This page does not call a model. The text below is authored sample evidence. It is not a measured result, not production behavior, and not autonomous execution.</p>
+    <section aria-labelledby="q">
+      <h2 id="q">Question: can this sample service be retired?</h2>
+      <form>
+        <fieldset>
+          <legend>Which fixture evidence is in view?</legend>
+          <label><input type="radio" name="profile" value="delivery" checked> Delivery record only</label><br>
+          <label><input type="radio" name="profile" value="cross"> Delivery, infrastructure, and economics</label>
+        </fieldset>
+      </form>
+      <div id="out" class="panel" aria-live="polite"></div>
+    </section>
+    <script>
+      const out = document.getElementById('out');
+      const copy = {
+        delivery: '<p class="tag">Fixture · delivery only</p><p><strong>Sample fact.</strong> The repository record says the service is ready to archive.</p><p><strong>Sample next step.</strong> Do not retire yet. Infrastructure dependencies and ongoing charges are not in this fixture.</p>',
+        cross: '<p class="tag">Fixture · three evidence types</p><p><strong>Sample facts.</strong> Repository ready to archive. An active service still depends on shared infrastructure. Attributed spend is still present.</p><p><strong>Sample next step.</strong> Hold the retirement. Coordinate with the dependent owner, then confirm which charges would stop.</p>'
+      };
+      function render() {
+        const v = document.querySelector('input[name="profile"]:checked').value;
+        out.innerHTML = copy[v];
+      }
+      document.querySelectorAll('input[name="profile"]').forEach((el) => el.addEventListener('change', render));
+      render();
+    </script>
+  </main>
+  <footer class="site"><div class="wrap">Labeled fixture. No accuracy, benchmark, or availability claim.</div></footer>
+</body>
+</html>
