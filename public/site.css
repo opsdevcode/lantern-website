@@ -203,6 +203,11 @@ nav .products summary {
   font-size: 0.82rem;
   letter-spacing: -0.01em;
   text-transform: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding: 0.35rem 0.15rem;
 }
 nav .products summary::-webkit-details-marker {
   display: none;
