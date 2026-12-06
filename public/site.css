@@ -192,6 +192,54 @@ nav a.host-link {
   color: var(--family);
 }
 
+nav .products {
+  position: relative;
+}
+nav .products summary {
+  list-style: none;
+  cursor: pointer;
+  color: var(--muted);
+  font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.82rem;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+nav .products summary::-webkit-details-marker {
+  display: none;
+}
+nav .products summary:hover {
+  color: var(--accent);
+}
+nav .products-panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.45rem);
+  min-width: 11rem;
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.55rem 0.7rem;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  z-index: 25;
+}
+nav .products-panel a,
+nav .products-panel .current {
+  display: block;
+  padding: 0.35rem 0;
+  font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.82rem;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--muted);
+}
+nav .products-panel a:hover {
+  color: var(--accent);
+}
+nav .products-panel .current {
+  color: var(--accent);
+  font-weight: 600;
+}
+
 .family {
   color: var(--family);
   font-size: 0.92rem;
