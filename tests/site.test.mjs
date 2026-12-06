@@ -53,12 +53,40 @@ test('visual system matches OpsDevCode product sites', () => {
   const css = readFileSync(`${root}/site.css`, 'utf8')
   const home = read('index.html')
   assert.match(css, /--paper:\s*#f3efe6/i)
+  assert.match(css, /--ink-deep:\s*#121614/i)
   assert.match(css, /IBM Plex Sans/)
   assert.match(home, /mark-lantern\.svg/)
   assert.ok(
-    /hero-evidence-flow\.svg/.test(home) || /LANTERN \/ ENGINEERING INTELLIGENCE/.test(home),
-    'hero evidence diagram (file or inline SVG)',
+    /hero-evidence-flow\.svg/.test(home) ||
+      /CITED BRIEF/.test(home) ||
+      /intel-workbench/.test(home),
+    'hero intelligence visualization',
   )
+})
+
+test('dual-surface tokens and layout drift guards', () => {
+  const css = readFileSync(`${root}/site.css`, 'utf8')
+  assert.match(css, /--ink-surface:\s*#1a1f1c/i)
+  assert.doesNotMatch(css, /overflow-x:\s*hidden/i)
+  for (const name of pages) {
+    assert.match(read(name), /src="\/brand\/mark-lantern\.svg"/, name)
+    assert.match(
+      read(name),
+      /analytics\.opsdevco\.de\/script\.js.*6c6e827e-317a-49ba-a2ab-fbac63ef7b6b/,
+      name,
+    )
+  }
+})
+
+test('interior pages share the standard site footer', () => {
+  const snippet = /Fixture demonstrations are labeled/
+  const company = /class="family" href="https:\/\/opsdevco\.de">OpsDevCode company site<\/a>/
+  for (const name of pages) {
+    const html = read(name)
+    assert.match(html, snippet, name)
+    assert.match(html, company, name)
+    assert.match(html, /site-footer__copy/, name)
+  }
 })
 
 test('canonical hostname is lantern.opsdevco.de', () => {
