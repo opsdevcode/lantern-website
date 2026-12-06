@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Lantern">
+  <title>Lantern</title>
+  <g fill="none" stroke="#C4A15A" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M8 7 H24"/>
+    <path d="M8 25 H24"/>
+    <path d="M16 7 V25"/>
+    <path d="M12 12 H20"/>
+    <path d="M12 20 H20"/>
+  </g>
+</svg>

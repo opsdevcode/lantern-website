@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpsDevCode — final hybrid homepage prototype</title>
+  <link rel="stylesheet" href="../../shared/v2-system.css">
+  <link rel="stylesheet" href="../../shared/dual-surface.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body class="theme-company" data-surface="editorial" data-page="company-final">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-bar">
+    <div class="frame">
+      <a class="lockup" href="#">
+        <img src="../../shared/brand/mark-opsdevcode.svg" width="36" height="36" alt="">
+        <span>OpsDevCode<small>Final hybrid prototype · not production</small></span>
+      </a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <div class="site-nav-wrap">
+        <nav class="site-nav" id="site-nav" aria-label="Company">
+          <a href="#platform-bench">Platform</a>
+          <a href="#discover">Products</a>
+          <a href="#philosophy">Philosophy</a>
+          <a href="#evaluate">Evaluate</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero-engineering" id="platform-bench">
+      <div class="hero-split-outer">
+        <div class="hero-copy-panel min-w-0" id="hero-copy-panel">
+          <p class="eyebrow">OpsDevCode</p>
+          <h1 class="hero-headline" id="hero-headline">Independence by design. Unity by choice.</h1>
+          <p class="support-line">Independent products. One connected platform.</p>
+          <p class="lede hero-lede">Build, govern, understand and evolve your engineering ecosystem without replacing what already works. Adopt what you need. Connect when it helps.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#discover">Explore products</a>
+            <a class="btn btn-ghost" href="#philosophy">How the platform fits</a>
+          </div>
+        </div>
+        <div class="hero-bench-panel min-w-0" id="hero-bench-panel">
+          <div class="workbench compact" id="company-workbench">
+            <div class="workbench-toolbar">
+              <button type="button" class="workbench-chip is-on" id="btn-paths" aria-pressed="true">Illustrative paths</button>
+              <span>LABELED DEMO · NOT LIVE DATA</span>
+            </div>
+            <svg class="workbench-svg--desktop" viewBox="0 0 640 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="bench-title">
+              <title id="bench-title">Platform bench — select a product for domain detail</title>
+              <rect width="640" height="380" fill="#121614"/>
+              <g id="paths-layer" stroke="#c4841a" stroke-width="1.4" fill="none" opacity="0.55" stroke-dasharray="6 4">
+                <path d="M95 95 C200 70 280 70 320 95"/>
+                <path d="M545 130 C480 200 420 240 320 270"/>
+                <path d="M95 285 C200 310 280 310 320 285"/>
+              </g>
+              <g class="bench-node" data-product="mint" transform="translate(95 95)">
+                <rect x="-48" y="-30" width="96" height="60" fill="#1a1f1c" stroke="#3F6F5B" stroke-width="2" rx="0"/>
+                <image href="../../shared/brand/mark-mint.svg" x="-12" y="-12" width="24" height="24"/>
+                <text y="22" text-anchor="middle" fill="#e8e4db" font-size="10" font-family="IBM Plex Sans,sans-serif">Mint</text>
+              </g>
+              <g class="bench-node" data-product="repave" transform="translate(320 75)">
+                <rect x="-52" y="-32" width="104" height="64" fill="#1a1f1c" stroke="#C4841A" stroke-width="2.5"/>
+                <image href="../../shared/brand/mark-repave.svg" x="-14" y="-14" width="28" height="28"/>
+                <text y="26" text-anchor="middle" fill="#e8e4db" font-size="11" font-family="IBM Plex Sans,sans-serif">Repave</text>
+              </g>
+              <g class="bench-node" data-product="overpass" transform="translate(545 130)">
+                <rect x="-48" y="-30" width="96" height="60" fill="#1a1f1c" stroke="#1A7A72" stroke-width="2"/>
+                <image href="../../shared/brand/mark-overpass.svg" x="-12" y="-12" width="24" height="24"/>
+                <text y="22" text-anchor="middle" fill="#e8e4db" font-size="10" font-family="IBM Plex Sans,sans-serif">Overpass</text>
+              </g>
+              <g class="bench-node" data-product="toll" transform="translate(545 250)">
+                <rect x="-48" y="-30" width="96" height="60" fill="#1a1f1c" stroke="#2B5F9E" stroke-width="2"/>
+                <image href="../../shared/brand/mark-toll.svg" x="-12" y="-12" width="24" height="24"/>
+                <text y="22" text-anchor="middle" fill="#e8e4db" font-size="10" font-family="IBM Plex Sans,sans-serif">Toll</text>
+              </g>
+              <g class="bench-node" data-product="dispatch" transform="translate(95 285)">
+                <rect x="-48" y="-30" width="96" height="60" fill="#1a1f1c" stroke="#5B4A8A" stroke-width="2"/>
+                <image href="../../shared/brand/mark-dispatch.svg" x="-12" y="-12" width="24" height="24"/>
+                <text y="22" text-anchor="middle" fill="#e8e4db" font-size="10" font-family="IBM Plex Sans,sans-serif">Dispatch</text>
+              </g>
+              <g class="bench-node" data-product="lantern" transform="translate(320 285)">
+                <rect x="-52" y="-32" width="104" height="64" fill="#1a1f1c" stroke="#7A5324" stroke-width="2.5"/>
+                <image href="../../shared/brand/mark-lantern.svg" x="-14" y="-14" width="28" height="28"/>
+                <text y="26" text-anchor="middle" fill="#e8e4db" font-size="11" font-family="IBM Plex Sans,sans-serif">Lantern</text>
+              </g>
+              <circle cx="320" cy="175" r="34" fill="#1a1f1c" stroke="#3a423c" stroke-width="1"/>
+              <text x="320" y="172" text-anchor="middle" fill="#9aa095" font-size="8" font-family="IBM Plex Mono,monospace">YOUR</text>
+              <text x="320" y="184" text-anchor="middle" fill="#9aa095" font-size="8" font-family="IBM Plex Mono,monospace">SCOPE</text>
+            </svg>
+            <svg class="workbench-svg--mobile" viewBox="0 0 360 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mobile platform flow">
+              <rect width="360" height="520" fill="#121614"/>
+              <g font-family="IBM Plex Mono,monospace" font-size="8" fill="#9aa095">
+                <text x="180" y="24" text-anchor="middle">OPTIONAL EVIDENCE FLOW · TOP TO BOTTOM</text>
+              </g>
+              <g class="bench-node" data-product="repave" transform="translate(180 70)">
+                <rect x="-70" y="-28" width="140" height="56" fill="#1a1f1c" stroke="#C4841A" stroke-width="2"/>
+                <text y="6" text-anchor="middle" fill="#e8e4db" font-size="11" font-family="IBM Plex Sans,sans-serif">Repave · repository</text>
+              </g>
+              <path d="M180 98 V118" stroke="#6a756c" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <g class="bench-node" data-product="overpass" transform="translate(180 150)">
+                <rect x="-70" y="-28" width="140" height="56" fill="#1a1f1c" stroke="#1A7A72" stroke-width="2"/>
+                <text y="6" text-anchor="middle" fill="#e8e4db" font-size="11">Overpass · infra</text>
+              </g>
+              <path d="M180 178 V198" stroke="#6a756c" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <g class="bench-node" data-product="lantern" transform="translate(180 232)">
+                <rect x="-75" y="-30" width="150" height="60" fill="#1a1f1c" stroke="#7A5324" stroke-width="2.5"/>
+                <text y="6" text-anchor="middle" fill="#d4a574" font-size="11">Lantern · cited brief</text>
+              </g>
+              <text x="180" y="300" text-anchor="middle" fill="#9aa095" font-size="8" font-family="IBM Plex Mono,monospace">SIBLING PRODUCTS STAND ALONE · TAP FOR DETAIL</text>
+              <g class="bench-node" data-product="mint" transform="translate(90 360)">
+                <rect x="-40" y="-22" width="80" height="44" fill="#1a1f1c" stroke="#3F6F5B" stroke-width="1.5"/>
+                <text y="4" text-anchor="middle" fill="#e8e4db" font-size="9">Mint</text>
+              </g>
+              <g class="bench-node" data-product="toll" transform="translate(180 360)">
+                <rect x="-40" y="-22" width="80" height="44" fill="#1a1f1c" stroke="#2B5F9E" stroke-width="1.5"/>
+                <text y="4" text-anchor="middle" fill="#e8e4db" font-size="9">Toll</text>
+              </g>
+              <g class="bench-node" data-product="dispatch" transform="translate(270 360)">
+                <rect x="-40" y="-22" width="80" height="44" fill="#1a1f1c" stroke="#5B4A8A" stroke-width="1.5"/>
+                <text y="4" text-anchor="middle" fill="#e8e4db" font-size="9">Dispatch</text>
+              </g>
+            </svg>
+            <div class="bench-detail" id="bench-detail" aria-live="polite">
+              <p class="bench-detail-title">Select a product on the bench</p>
+              <p style="margin:0;color:var(--ink-muted);font-size:0.85rem">Each product is independently deployable. Dashed paths show illustrative evidence routes — not required integrations.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contrast-section contrast-section--paper" id="discover">
+      <div class="frame min-w-0">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Product discovery</p>
+            <h2>Engineering jobs, not a suite you must climb.</h2>
+          </div>
+          <p class="prose">Official marks and accents. Maturity language matches each product’s public host — not a single release train.</p>
+        </div>
+        <div class="discover-rail">
+          <article class="discover-card" style="--card-accent:#C4841A">
+            <header><img src="../../shared/brand/mark-repave.svg" alt=""><h3>Repave</h3></header>
+            <p>Governed repository lifecycle — standards through verification evidence.</p>
+            <p class="domain">Established · repository custody</p>
+          </article>
+          <article class="discover-card" style="--card-accent:#1A7A72">
+            <header><img src="../../shared/brand/mark-overpass.svg" alt=""><h3>Overpass</h3></header>
+            <p>Infrastructure state in custody — inventory, edges, impact.</p>
+            <p class="domain">In development · infrastructure</p>
+          </article>
+          <article class="discover-card" style="--card-accent:#2B5F9E">
+            <header><img src="../../shared/brand/mark-toll.svg" alt=""><h3>Toll</h3></header>
+            <p>Engineering economics — Toll-owned record and semantics.</p>
+            <p class="domain">In development · economics</p>
+          </article>
+          <article class="discover-card" style="--card-accent:#5B4A8A">
+            <header><img src="../../shared/brand/mark-dispatch.svg" alt=""><h3>Dispatch</h3></header>
+            <p>Governed intent — proposal, not shadow apply.</p>
+            <p class="domain">In development · intent</p>
+          </article>
+          <article class="discover-card" style="--card-accent:#3F6F5B">
+            <header><img src="../../shared/brand/mark-mint.svg" alt=""><h3>Mint</h3></header>
+            <p>Automation language — compile and plan; no default live apply on the public surface.</p>
+            <p class="domain">Preview · language + CLI</p>
+          </article>
+          <article class="discover-card" style="--card-accent:#7A5324">
+            <header><img src="../../shared/brand/mark-lantern.svg" alt=""><h3>Lantern</h3></header>
+            <p>Engineering intelligence — cited briefs; fixture labs today; model execution not claimed as production LLM.</p>
+            <p class="domain">Emerging · intelligence</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contrast-section contrast-section--elevated" id="philosophy">
+      <div class="frame min-w-0 section-head">
+        <div>
+          <p class="eyebrow">Platform philosophy</p>
+          <h2>Unity by choice — not mandatory packaging.</h2>
+          <p class="lede">Products share editorial identity and may exchange evidence when you connect them. Nothing requires adopting the full set or a prescribed order.</p>
+        </div>
+        <p class="prose">Release philosophy: independent evolution, collective advancement. Hosted services and convergence programs are separate conversations from these product identities. We describe ambition without timeline fiction on this surface.</p>
+      </div>
+    </section>
+
+    <section class="section-v2" id="evaluate">
+      <div class="frame min-w-0">
+        <p class="eyebrow">Evaluate</p>
+        <h2>Start with the job you need solved.</h2>
+        <p class="lede">Labs, product hosts, and founder conversations — no fixed first product.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#">Schedule a conversation</a>
+          <a class="btn btn-ghost" href="#discover">Compare products</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer-v2"><div class="frame">Final hybrid prototype · production opsdevco.de unchanged until approval</div></footer>
+  <script type="module">
+    import { PLATFORM_PRODUCTS, formatDetail } from '../../shared/platform-bench.js';
+
+    const toggle = document.querySelector('.nav-toggle');
+    const nav = document.getElementById('site-nav');
+    toggle?.addEventListener('click', () => {
+      const open = nav.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+
+    const detailEl = document.getElementById('bench-detail');
+    const paths = document.getElementById('paths-layer');
+    document.getElementById('btn-paths')?.addEventListener('click', (e) => {
+      const on = e.currentTarget.classList.toggle('is-on');
+      e.currentTarget.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (paths) paths.style.opacity = on ? '0.55' : '0';
+    });
+
+    function renderDetail(key) {
+      const product = key ? PLATFORM_PRODUCTS[key] : null;
+      const d = formatDetail(product);
+      if (!product) {
+        detailEl.innerHTML = `<p class="bench-detail-title">${d.title}</p><p style="margin:0;color:var(--ink-muted);font-size:0.85rem">${d.body}</p>`;
+        return;
+      }
+      const illus = d.illustrative.map((t) => `<li class="tag-illus">${t}</li>`).join('');
+      const impl = d.implemented.map((t) => `<li class="tag-impl">${t}</li>`).join('');
+      detailEl.innerHTML = `
+        <p class="bench-detail-title">${d.title}</p>
+        <p style="margin:0 0 0.5rem">${d.body}</p>
+        <p style="margin:0;font-size:0.82rem;color:var(--ink-muted)"><strong>Independent adoption:</strong> ${d.adoption}</p>
+        <p style="margin:0.35rem 0 0;font-size:0.75rem;color:var(--ink-muted);text-transform:uppercase;letter-spacing:0.08em">Illustrative relationships</p>
+        <ul>${illus}</ul>
+        <p style="margin:0.35rem 0 0;font-size:0.75rem;color:var(--ink-muted);text-transform:uppercase;letter-spacing:0.08em">Implemented public surfaces</p>
+        <ul>${impl}</ul>`;
+    }
+
+    document.querySelectorAll('.bench-node').forEach((node) => {
+      node.style.cursor = 'pointer';
+      node.setAttribute('tabindex', '0');
+      node.setAttribute('role', 'button');
+      const key = node.getAttribute('data-product');
+      const label = PLATFORM_PRODUCTS[key]?.label || key;
+      node.setAttribute('aria-label', `Show ${label} engineering scope`);
+      const activate = () => {
+        document.querySelectorAll('.bench-node rect').forEach((r) => r.setAttribute('stroke-width', '2'));
+        const rect = node.querySelector('rect');
+        rect?.setAttribute('stroke-width', '3');
+        renderDetail(key);
+      };
+      node.addEventListener('click', activate);
+      node.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Enter' || ev.key === ' ') {
+          ev.preventDefault();
+          activate();
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,359 @@
+/* OpsDevCode public design system v2.0.0 — prototype layer (paper / ink preserved) */
+
+:root {
+  --paper: #f3efe6;
+  --elevated: #f7f4ed;
+  --muted-paper: #e7e1d4;
+  --ink: #1a1f1c;
+  --secondary: #3f433f;
+  --muted: #5c615a;
+  --rule: #c9c2b3;
+  --rule-strong: #8f8778;
+  --radius: 2px;
+  --frame: min(100% - 2.5rem, 76rem);
+  --header-h: 4rem;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --accent-company: #1a1f1c;
+  --accent-repave: #c4841a;
+  --accent-repave-text: #8b5a12;
+  --accent-lantern: #7a5324;
+  --col-gap: clamp(1.25rem, 3vw, 2.5rem);
+  --section-y: clamp(4rem, 8vw, 7rem);
+  --display: clamp(2.75rem, 4.2vw + 1rem, 4.85rem);
+  --title: clamp(1.85rem, 2.4vw + 0.5rem, 2.85rem);
+  --lede: clamp(1.1rem, 1.2vw + 0.6rem, 1.35rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Allow grid/flex children to shrink instead of forcing horizontal scroll */
+.min-w-0 {
+  min-width: 0;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.frame {
+  width: var(--frame);
+  margin: 0 auto;
+}
+
+.skip {
+  position: absolute;
+  top: -4rem;
+  left: 1rem;
+  z-index: 20;
+  padding: 0.5rem 0.85rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+}
+.skip:focus {
+  top: 1rem;
+}
+
+/* Header */
+.site-bar {
+  position: sticky;
+  top: 0;
+  z-index: 12;
+  border-bottom: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--paper) 93%, transparent);
+  backdrop-filter: blur(10px);
+}
+.site-bar .frame {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: var(--header-h);
+}
+.lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.lockup small {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--muted);
+  letter-spacing: 0;
+}
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  font-size: 0.88rem;
+}
+.site-nav a {
+  color: var(--secondary);
+  text-decoration: none;
+}
+.site-nav a:hover {
+  color: var(--ink);
+}
+.site-nav .cta-nav {
+  padding: 0.45rem 0.9rem;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: var(--radius);
+  font-weight: 600;
+}
+.site-nav .cta-nav:hover {
+  background: #2c322e;
+  color: var(--paper);
+}
+
+/* Type */
+.eyebrow {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 0.75rem;
+}
+h1,
+h2,
+h3 {
+  font-family: "IBM Plex Serif", ui-serif, Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+  margin: 0;
+}
+h1 {
+  font-size: var(--display);
+  max-width: 14ch;
+}
+h2 {
+  font-size: var(--title);
+  max-width: 22ch;
+}
+.lede {
+  font-size: var(--lede);
+  color: var(--muted);
+  max-width: 38ch;
+  line-height: 1.45;
+  margin: 1.25rem 0 0;
+}
+.prose {
+  max-width: 42rem;
+  color: var(--secondary);
+}
+.prose p {
+  margin: 0 0 1rem;
+}
+
+/* Hero compositions */
+.hero-v2 {
+  padding: clamp(3rem, 6vw, 5.5rem) 0 clamp(2.5rem, 5vw, 4rem);
+}
+.hero-split {
+  display: grid;
+  gap: var(--col-gap);
+  align-items: center;
+}
+@media (min-width: 960px) {
+  .hero-split {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  }
+}
+.visual-stage {
+  border: 1px solid var(--rule);
+  background: linear-gradient(165deg, var(--elevated) 0%, var(--paper) 55%);
+  padding: clamp(1rem, 2vw, 1.5rem);
+  min-height: min(52vh, 520px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.visual-stage svg {
+  width: 100%;
+  height: auto;
+  flex: 1;
+}
+.visual-caption {
+  margin-top: 0.85rem;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.75rem;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-decoration: none;
+  border: 1px solid transparent;
+}
+.btn-primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+.btn-primary:hover {
+  background: #2c322e;
+}
+.btn-ghost {
+  border-color: var(--ink);
+  color: var(--ink);
+  background: transparent;
+}
+
+/* Sections */
+.section-v2 {
+  padding: var(--section-y) 0;
+  border-top: 1px solid var(--rule);
+}
+.section-head {
+  display: grid;
+  gap: 1.25rem;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+@media (min-width: 960px) {
+  .section-head {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: end;
+  }
+}
+.card-grid {
+  display: grid;
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+}
+@media (min-width: 720px) {
+  .card-grid.cols-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .card-grid.cols-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.card {
+  background: var(--paper);
+  padding: 1.35rem 1.4rem;
+  min-height: 10rem;
+}
+.card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+.card p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.badge {
+  display: inline-block;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.45rem;
+  border: 1px solid var(--rule);
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+.badge--impl {
+  border-color: color-mix(in srgb, var(--accent-lantern) 40%, var(--rule));
+  color: var(--accent-lantern);
+}
+.badge--illus {
+  color: var(--muted);
+}
+
+.footer-v2 {
+  border-top: 1px solid var(--rule);
+  padding: 2.5rem 0 3rem;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+/* Product accents */
+.theme-company {
+  --accent: var(--accent-company);
+}
+.theme-repave {
+  --accent: var(--accent-repave);
+}
+.theme-repave .eyebrow {
+  color: var(--accent-repave-text);
+}
+.theme-lantern {
+  --accent: var(--accent-lantern);
+}
+.theme-lantern .eyebrow {
+  color: var(--accent-lantern);
+}
+.theme-lantern .btn-primary {
+  background: var(--accent-lantern);
+}
+.theme-lantern .btn-primary:hover {
+  background: #654419;
+}
+
+@media (max-width: 720px) {
+  .site-nav {
+    font-size: 0.82rem;
+    gap: 0.45rem 0.85rem;
+  }
+  h1 {
+    max-width: 100%;
+  }
+  .visual-stage {
+    min-height: 280px;
+  }
+}

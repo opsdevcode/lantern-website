@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lantern — final homepage prototype</title>
+  <link rel="stylesheet" href="../shared/v2-system.css">
+  <link rel="stylesheet" href="../shared/dual-surface.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body class="theme-lantern" data-surface="editorial" data-page="lantern-final">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-bar">
+    <div class="frame">
+      <a class="lockup" href="#">
+        <img src="../shared/brand/mark-lantern.svg" width="36" height="36" alt="">
+        <span>Lantern<small>Final prototype</small></span>
+      </a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <div class="site-nav-wrap">
+        <nav class="site-nav" id="site-nav" aria-label="Lantern">
+          <a href="#viz">Intelligence</a>
+          <a href="#trust">Trust</a>
+          <a href="https://opsdevco.de">Company</a>
+          <a class="cta-nav" href="#evaluate">Early access</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero-v2">
+      <div class="frame hero-split min-w-0">
+        <div class="min-w-0">
+          <p class="eyebrow">Lantern · engineering intelligence</p>
+          <h1 class="hero-headline">Intelligence beyond the code.</h1>
+          <p class="lede">Turn connected engineering evidence into cited intelligence briefs — scoped by you, provenance attached, execution left to the products that own change.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#evaluate">Request early access</a>
+            <a class="btn btn-ghost" href="#viz">How evidence flows</a>
+          </div>
+        </div>
+        <div class="workbench compact min-w-0" id="viz">
+          <div class="workbench-toolbar">
+            <span class="workbench-chip is-on">Fixture visualization</span>
+            <span>LABELED DEMO</span>
+          </div>
+          <svg class="workbench-svg--desktop" viewBox="0 0 680 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="lantern-viz-title">
+            <title id="lantern-viz-title">Evidence provenance to cited brief</title>
+            <rect width="680" height="340" fill="#121614"/>
+            <g stroke="#6a756c" stroke-width="1.2" stroke-dasharray="5 4" fill="none" opacity="0.75">
+              <path d="M80 120 C 180 120 220 160 280 170"/><path d="M80 220 L 280 200"/>
+              <path d="M80 280 C 180 240 220 220 280 210"/><path d="M600 220 C 500 210 380 200 400 190"/>
+            </g>
+            <g transform="translate(80 120)"><rect x="-56" y="-32" width="112" height="64" fill="#1a1f1c" stroke="#C4841A" stroke-width="2"/><text x="0" y="6" text-anchor="middle" fill="#e8e4db" font-size="10">Delivery</text></g>
+            <g transform="translate(80 220)"><rect x="-56" y="-32" width="112" height="64" fill="#1a1f1c" stroke="#1A7A72" stroke-width="2"/><text x="0" y="6" text-anchor="middle" fill="#e8e4db" font-size="10">Infrastructure</text></g>
+            <g transform="translate(80 280)"><rect x="-56" y="-32" width="112" height="64" fill="#1a1f1c" stroke="#2B5F9E" stroke-width="2"/><text x="0" y="6" text-anchor="middle" fill="#e8e4db" font-size="10">Economics</text></g>
+            <g transform="translate(600 220)"><rect x="-56" y="-32" width="112" height="64" fill="#1a1f1c" stroke="#5B4A8A" stroke-width="2"/><text x="0" y="6" text-anchor="middle" fill="#e8e4db" font-size="10">Operations</text></g>
+            <rect x="250" y="95" width="180" height="150" fill="#1a1f1c" stroke="#7A5324" stroke-width="2.5"/>
+            <text x="340" y="125" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="#d4a574">CITED BRIEF</text>
+            <text x="340" y="152" text-anchor="middle" font-size="10" fill="#e8e4db">[1] baseline · fixture</text>
+            <text x="340" y="172" text-anchor="middle" font-size="10" fill="#e8e4db">[2] reach · fixture</text>
+            <text x="340" y="200" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9" fill="#9aa095">INTELLIGENCE OUTPUT</text>
+            <text x="340" y="220" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9" fill="#9bc4a8">EXECUTION · OWNING PRODUCT</text>
+            <text x="340" y="315" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9" fill="#9aa095">OPTIONAL FEEDS · CUSTOMER SCOPE · PROVENANCE ON EACH CITATION</text>
+          </svg>
+          <svg class="workbench-svg--mobile" viewBox="0 0 360 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mobile evidence flow">
+            <rect width="360" height="400" fill="#121614"/>
+            <text x="180" y="24" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="8" fill="#9aa095">EVIDENCE → CITED BRIEF</text>
+            <g transform="translate(180 70)"><rect x="-140" y="-22" width="280" height="44" fill="#1a1f1c" stroke="#C4841A" stroke-width="1.5"/><text y="5" text-anchor="middle" fill="#e8e4db" font-size="10">Delivery evidence (optional)</text></g>
+            <g transform="translate(180 130)"><rect x="-140" y="-22" width="280" height="44" fill="#1a1f1c" stroke="#1A7A72" stroke-width="1.5"/><text y="5" text-anchor="middle" fill="#e8e4db" font-size="10">Infrastructure evidence (optional)</text></g>
+            <g transform="translate(180 190)"><rect x="-150" y="-28" width="300" height="56" fill="#1a1f1c" stroke="#7A5324" stroke-width="2"/><text y="6" text-anchor="middle" fill="#d4a574" font-size="11">Cited intelligence brief</text></g>
+            <g transform="translate(180 260)"><rect x="-140" y="-22" width="280" height="44" fill="#1a1f1c" stroke="#9bc4a8" stroke-width="1.5"/><text y="5" text-anchor="middle" fill="#e8e4db" font-size="10">Execution stays in owning product</text></g>
+            <text x="180" y="330" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="8" fill="#9aa095">TAP PRODUCT CARDS ON HOST FOR MATURITY DETAIL</text>
+          </svg>
+          <p class="interactive-hint">Dashed feeds are optional connections — illustrative, not implied shipping integrations.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-v2" id="trust">
+      <div class="frame min-w-0 section-head">
+        <div>
+          <p class="eyebrow">Authority, maturity &amp; trust</p>
+          <h2>Independent product. Customer-defined scope.</h2>
+          <p class="lede">Lantern is not a Repave module, Mint dependency, or required platform entry. Adopt it on its own public surface.</p>
+        </div>
+        <p class="prose"><span class="badge badge--impl">Public today</span> Fixture labs and technology diagrams on lantern.opsdevco.de. <span class="badge badge--illus">Unverified on public host</span> Model execution — not claimed as a proprietary production LLM here. Customer interactions are not described as model training input.</p>
+      </div>
+    </section>
+
+    <section class="contrast-section contrast-section--elevated">
+      <div class="frame min-w-0">
+        <h2>Optional integrations</h2>
+        <p class="prose">Connect sibling or third-party evidence only with customer credentials and explicit scope. Connector pages distinguish proposals from implemented paths.</p>
+      </div>
+    </section>
+
+    <section class="section-v2" id="evaluate">
+      <div class="frame min-w-0">
+        <h2>Early access and fixture labs.</h2>
+        <div class="cta-row"><a class="btn btn-primary" href="#">Request early access</a><a class="btn btn-ghost" href="#">Open fixture lab</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer-v2"><div class="frame">Prototype · production narrow fix Lantern #4 separate from this visual</div></footer>
+  <script>
+    document.querySelector('.nav-toggle')?.addEventListener('click', (e) => {
+      const nav = document.getElementById('site-nav');
+      const open = nav.classList.toggle('is-open');
+      e.currentTarget.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  </script>
+</body>
+</html>
