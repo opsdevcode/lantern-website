@@ -238,6 +238,70 @@ h3 {
     grid-template-columns: 1.15fr 0.85fr;
     align-items: end;
   }
+  .hero-dual {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    align-items: stretch;
+  }
+}
+.hero-dual .hero-copy-panel {
+  min-width: 0;
+  position: relative;
+  z-index: 2;
+}
+.intel-workbench {
+  min-width: 0;
+  border: 1px solid #3a423c;
+  background: linear-gradient(180deg, #242a26 0%, #121614 100%);
+  padding: 1rem;
+  color: #e8e4db;
+}
+.intel-workbench__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.65rem;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #9aa095;
+}
+.intel-workbench__note {
+  margin-left: auto;
+}
+.intel-workbench__svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.intel-workbench__svg--mobile {
+  display: none;
+}
+@media (max-width: 767px) {
+  .intel-workbench__svg--desktop {
+    display: none;
+  }
+  .intel-workbench__svg--mobile {
+    display: block;
+  }
+}
+.intel-workbench__hint {
+  margin: 0.65rem 0 0;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9aa095;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
 }
 
 .panel {

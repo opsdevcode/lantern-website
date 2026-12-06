@@ -41,29 +41,42 @@
     </div>
   </header>
   <main id="main" class="wrap">
-    <section class="hero">
-      <div>
-        <p class="kicker">OpsDevCode · independently adoptable</p>
+    <section class="hero hero-dual">
+      <div class="hero-copy-panel">
+        <p class="kicker">Lantern · engineering intelligence</p>
         <h1>Intelligence beyond the code.</h1>
-        <p class="lede">Lantern is engineering intelligence designed to connect evidence across delivery, infrastructure, operations, and economics.</p>
-        <p>It is its own product. It is not a Repave module, not a Mint dependency, and not a required starting point for the platform.</p>
+        <p class="lede">Turn connected engineering evidence into cited intelligence briefs — scoped by you, provenance attached, execution left to the products that own change.</p>
         <p>
           <a class="btn" href="/early-access">Request early access</a>
           <a class="btn quiet" href="/labs">Open a fixture lab</a>
         </p>
       </div>
-      <aside class="panel hero-diagram">
-        <img
-          class="hero-flow"
-          src="/brand/hero-evidence-flow.svg"
-          width="520"
-          height="400"
-          alt="Diagram: delivery, infrastructure, operations, and economics evidence feed a cited brief. Action stays with the owning product."
-        >
-        <p class="tag">Maturity</p>
-        <p>Research direction. Model execution is unverified until new engineering evidence is supplied. Public labs use labeled fixtures, not a live model.</p>
-        <p><a href="/labs">Fixture lab</a> · <a href="/early-access">Early access</a></p>
+      <aside class="intel-workbench" aria-labelledby="lantern-viz-title">
+        <p class="intel-workbench__toolbar"><span class="tag">Fixture visualization</span> <span class="intel-workbench__note">LABELED DEMO</span></p>
+        <h2 id="lantern-viz-title" class="visually-hidden">Evidence provenance to cited brief</h2>
+        <svg class="intel-workbench__svg intel-workbench__svg--desktop" viewBox="0 0 680 340" role="img" aria-labelledby="lantern-viz-title">
+          <rect width="680" height="340" fill="#121614"/>
+          <g stroke="#6a756c" stroke-width="1.2" stroke-dasharray="5 4" fill="none" opacity="0.75">
+            <path d="M80 120 C 180 120 220 160 280 170"/><path d="M80 220 L 280 200"/>
+            <path d="M80 280 C 180 240 220 220 280 210"/><path d="M600 220 C 500 210 380 200 400 190"/>
+          </g>
+          <rect x="250" y="95" width="180" height="150" fill="#1a1f1c" stroke="#7A5324" stroke-width="2.5"/>
+          <text x="340" y="125" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#d4a574">CITED BRIEF</text>
+          <text x="340" y="315" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#9aa095">OPTIONAL FEEDS · PROVENANCE · NOT LIVE DATA</text>
+        </svg>
+        <svg class="intel-workbench__svg intel-workbench__svg--mobile" viewBox="0 0 360 360" role="img" aria-label="Mobile evidence flow">
+          <rect width="360" height="360" fill="#121614"/>
+          <text x="180" y="24" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" fill="#9aa095">EVIDENCE → CITED BRIEF</text>
+          <g transform="translate(180 190)"><rect x="-150" y="-28" width="300" height="56" fill="#1a1f1c" stroke="#7A5324" stroke-width="2"/><text y="6" text-anchor="middle" fill="#d4a574" font-size="11">Cited intelligence brief</text></g>
+          <text x="180" y="300" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" fill="#9aa095">OPTIONAL FEEDS · ILLUSTRATIVE</text>
+        </svg>
+        <p class="intel-workbench__hint">Dashed feeds are optional — not implied shipping integrations.</p>
       </aside>
+    </section>
+    <section aria-labelledby="trust-heading">
+      <h2 id="trust-heading">Authority, maturity and trust</h2>
+      <p>Lantern is an independent product — not a Repave module, Mint dependency, or required platform entry.</p>
+      <p>Public labs use labeled fixtures. Model execution is unverified on this host; we do not claim a proprietary production LLM or training on customer interactions.</p>
     </section>
     <section aria-labelledby="span">
       <h2 id="span">One question, several kinds of evidence</h2>
