@@ -14,30 +14,33 @@ Evidence:
 
 ## Reproducible deployment
 
-### Option A — GitHub Actions (recommended)
+### Primary — Netlify Git link (same pattern as opsdevco.de)
 
-Workflow: `.github/workflows/deploy-netlify.yml` on every push to `main`.
+No GitHub Actions secrets are required. Netlify pulls `main` using the **Netlify GitHub App** on the `opsdevcode` org (already installed).
 
-Repository secrets (Settings → Secrets and variables → Actions):
+Site: **lantern-opsdevco** (`e06fd825-64f0-4e67-ad3c-89fb2111f727`).
 
-| Secret | Value |
-|--------|--------|
-| `NETLIFY_AUTH_TOKEN` | Personal access token from Netlify → User settings → Applications |
-| `NETLIFY_SITE_ID` | `e06fd825-64f0-4e67-ad3c-89fb2111f727` |
+The site may already list `opsdevcode/lantern-website` under continuous deployment while **production is still a manual/Drop deploy**. If a Git build fails with *Host key verification failed* or *Unable to access repository*, the link is stale — reconnect it:
 
-After secrets are set, push to `main` or run **Deploy production** manually (`workflow_dispatch`). The workflow writes `public/build-provenance.json` (commit SHA) and deploys `public/` as the production publish.
+1. [Netlify → lantern-opsdevco](https://app.netlify.com/sites/lantern-opsdevco/configuration/deploys) → **Project configuration** → **Build & deploy** → **Continuous deployment**.
+2. Under **Repository**, choose **Manage repository** → **Disconnect**, then **Link repository** → **GitHub** → `opsdevcode/lantern-website`.
+3. **Production branch:** `main`. **Build command:** leave empty so `netlify.toml` runs `npm run build`, or set `npm run build` explicitly. **Publish directory:** `public`.
+4. Confirm **Build status** is **Active builds** (not stopped).
+5. **Deploys** → **Trigger deploy** → **Clear cache and deploy site**.
 
-Post-deploy verification (also run in CI):
+After a successful Git deploy, production should match `main` (paper theme, no Roadmap in nav; `/roadmap` 404 per `netlify.toml`). Do not use **Netlify Drop** or drag-and-drop uploads on this site — manual deploys pin the old dark artifact and hide Git drift.
+
+Verify:
 
 ```bash
 node scripts/verify-production.mjs
 ```
 
-### Option B — Netlify UI Git link
+### Fallback — GitHub Actions
 
-In Netlify: **Site configuration → Build & deploy → Continuous deployment → Link repository** → `opsdevcode/lantern-website`, branch `main`, publish directory `public`, build command `npm run build` (runs provenance script only).
+Use only if you cannot use Netlify continuous deployment. Workflow: `.github/workflows/deploy-netlify.yml`.
 
-Disable or avoid **Netlify Drop** uploads for this hostname so manual artifacts cannot overwrite Git builds.
+Repository secrets: `NETLIFY_AUTH_TOKEN`, `NETLIFY_SITE_ID` = `e06fd825-64f0-4e67-ad3c-89fb2111f727`.
 
 ## Provenance
 
