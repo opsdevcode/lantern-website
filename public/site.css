@@ -251,6 +251,14 @@ h3 {
   margin-bottom: 0;
 }
 
+.hero-diagram .hero-flow {
+  display: block;
+  width: 100%;
+  max-width: 32.5rem;
+  height: auto;
+  margin: 0 0 1rem;
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
