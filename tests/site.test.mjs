@@ -55,6 +55,10 @@ test('visual system matches OpsDevCode product sites', () => {
   assert.match(css, /--paper:\s*#f3efe6/i)
   assert.match(css, /IBM Plex Sans/)
   assert.match(home, /mark-lantern\.svg/)
+  assert.ok(
+    /hero-evidence-flow\.svg/.test(home) || /LANTERN \/ ENGINEERING INTELLIGENCE/.test(home),
+    'hero evidence diagram (file or inline SVG)',
+  )
 })
 
 test('canonical hostname is lantern.opsdevco.de', () => {
