@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Repave — final homepage prototype</title>
+  <link rel="stylesheet" href="../shared/v2-system.css">
+  <link rel="stylesheet" href="../shared/dual-surface.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body class="theme-repave" data-surface="editorial" data-page="repave-final">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-bar">
+    <div class="frame">
+      <a class="lockup" href="#">
+        <img src="../shared/brand/mark-repave.svg" width="36" height="36" alt="">
+        <span>Repave<small>Final prototype · not live UI</small></span>
+      </a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <div class="site-nav-wrap">
+        <nav class="site-nav" id="site-nav" aria-label="Repave">
+          <a href="#workbench">Workbench</a>
+          <a href="#problem">Problem</a>
+          <a href="https://opsdevco.de">Company</a>
+          <a class="cta-nav" href="#evaluate">Request access</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero-v2">
+      <div class="frame hero-split min-w-0">
+        <div class="min-w-0">
+          <p class="eyebrow">Repave · governed repository lifecycle</p>
+          <h1 class="hero-headline">Approved is not the same as actual.</h1>
+          <p class="lede">Repave keeps declared standards, the approved baseline, and observed repository state in custody — then classifies differences and records verification before governed change.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#evaluate">Request access</a>
+            <a class="btn btn-ghost" href="#workbench">See the lifecycle</a>
+          </div>
+        </div>
+        <div class="workbench compact min-w-0" id="workbench">
+          <div class="workbench-toolbar">
+            <span class="workbench-chip is-on">Synthetic example</span>
+            <span>NOT THE LIVE PRODUCT UI</span>
+          </div>
+          <svg class="workbench-svg--desktop" viewBox="0 0 680 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="repave-wb-title">
+            <title id="repave-wb-title">Repository lifecycle — illustrated custody pipeline</title>
+            <rect width="680" height="340" fill="#121614"/>
+            <g font-family="IBM Plex Mono,monospace" font-size="10" fill="#9aa095">
+              <text x="12" y="22">STANDARDS</text><text x="120" y="22">APPROVED</text><text x="228" y="22">OBSERVED</text>
+              <text x="352" y="22">DIFFERENCE</text><text x="468" y="22">DECISION</text><text x="576" y="22">VERIFY</text>
+            </g>
+            <g fill="#1a1f1c" stroke="#3a423c" stroke-width="1">
+              <rect x="8" y="30" width="96" height="88"/><rect x="112" y="30" width="96" height="88"/>
+              <rect x="216" y="30" width="112" height="88" stroke="#C4841A" stroke-width="1.5"/>
+              <rect x="336" y="30" width="112" height="88" stroke="#C4841A" stroke-width="1.5"/>
+              <rect x="456" y="30" width="96" height="88"/><rect x="560" y="30" width="112" height="88"/>
+            </g>
+            <g font-family="IBM Plex Mono,monospace" font-size="9" fill="#e8e4db">
+              <text x="16" y="58">ci: req</text><text x="16" y="74">module</text>
+              <text x="120" y="62">baseline</text><text x="120" y="78" fill="#9aa095">@1.4</text>
+              <text x="224" y="62">tree</text><text x="224" y="78" fill="#f0c878">drift</text>
+              <text x="344" y="66" fill="#f0c878">remediate?</text>
+              <text x="464" y="66">gate</text>
+              <text x="576" y="66" fill="#9bc4a8">evidence</text>
+            </g>
+            <rect x="8" y="130" width="664" height="120" fill="#1a1f1c" stroke="#3a423c"/>
+            <text x="20" y="152" font-family="IBM Plex Mono,monospace" font-size="10" fill="#9aa095">PUBLIC-SAFE FIXTURE · READ ONLY</text>
+            <text x="20" y="178" font-family="IBM Plex Mono,monospace" font-size="11" fill="#e8e4db">workflow: coverage policy not met · classify before change</text>
+            <text x="20" y="202" font-family="IBM Plex Mono,monospace" font-size="11" fill="#e8e4db">module pin: expected 1.4.0 · observed 1.3.2</text>
+            <text x="20" y="230" font-family="IBM Plex Mono,monospace" font-size="10" fill="#f0c878">governed upgrade path when supported — not silent apply</text>
+            <text x="340" y="320" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9" fill="#9aa095">CAPABILITIES: VERIFY AGAINST repave RELEASE NOTES + PUBLIC DOCS</text>
+          </svg>
+          <svg class="workbench-svg--mobile" viewBox="0 0 360 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mobile lifecycle flow">
+            <rect width="360" height="440" fill="#121614"/>
+            <g font-family="IBM Plex Mono,monospace" font-size="9" fill="#9aa095" text-anchor="middle">
+              <text x="180" y="24">REPOSITORY LIFECYCLE · STACKED</text>
+            </g>
+            <g transform="translate(180 60)"><rect x="-150" y="-20" width="300" height="40" fill="#1a1f1c" stroke="#3a423c"/><text y="5" text-anchor="middle" fill="#e8e4db" font-size="10">1 · Declared standards</text></g>
+            <g transform="translate(180 120)"><rect x="-150" y="-20" width="300" height="40" fill="#1a1f1c" stroke="#3a423c"/><text y="5" text-anchor="middle" fill="#e8e4db" font-size="10">2 · Approved baseline</text></g>
+            <g transform="translate(180 180)"><rect x="-150" y="-20" width="300" height="40" fill="#1a1f1c" stroke="#C4841A" stroke-width="1.5"/><text y="5" text-anchor="middle" fill="#f0c878" font-size="10">3 · Observed drift</text></g>
+            <g transform="translate(180 240)"><rect x="-150" y="-20" width="300" height="40" fill="#1a1f1c" stroke="#C4841A" stroke-width="1.5"/><text y="5" text-anchor="middle" fill="#e8e4db" font-size="10">4 · Classified difference</text></g>
+            <g transform="translate(180 300)"><rect x="-150" y="-20" width="300" height="40" fill="#1a1f1c" stroke="#3a423c"/><text y="5" text-anchor="middle" fill="#e8e4db" font-size="10">5 · Governed decision</text></g>
+            <g transform="translate(180 360)"><rect x="-150" y="-20" width="300" height="40" fill="#1a1f1c" stroke="#3a423c"/><text y="5" text-anchor="middle" fill="#9bc4a8" font-size="10">6 · Verification evidence</text></g>
+            <text x="180" y="415" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="8" fill="#9aa095">SYNTHETIC · NOT LIVE UI</text>
+          </svg>
+          <p class="interactive-hint">Illustrative custody story — production UI lives on repave.opsdevco.de.</p>
+        </div>
+      </div>
+    </section>
+    <section class="section-v2" id="problem">
+      <div class="frame min-w-0 section-head">
+        <div><p class="eyebrow">Why Repave</p><h2>Drift is not just another diff.</h2></div>
+        <p class="prose">Without custody of approved vs actual, teams cannot govern change with evidence. Repave is built for that classification problem — configure, upgrade, remediate, or stop with explicit gates.</p>
+      </div>
+    </section>
+    <section class="section-v2" id="evaluate">
+      <div class="frame min-w-0">
+        <h2>Request access to Repave.</h2>
+        <div class="cta-row"><a class="btn btn-primary" href="#">Request access</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer-v2"><div class="frame">Prototype only · merge via approved implementation PR</div></footer>
+  <script>
+    document.querySelector('.nav-toggle')?.addEventListener('click', (e) => {
+      const nav = document.getElementById('site-nav');
+      const open = nav.classList.toggle('is-open');
+      e.currentTarget.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  </script>
+</body>
+</html>
