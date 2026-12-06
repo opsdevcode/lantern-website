@@ -29,3 +29,14 @@ Status: source is in opsdevcode/lantern-website. No DNS change. No TLS issuance.
 - Roll the host deploy back to the previous deploy ID.
 - Remove the custom domain before removing the CNAME if the name must go offline.
 - Do not point lantern at opsdevco.de as a silent redirect.
+
+## Powered by Netlify badge (accessibility)
+
+Netlify injects `/.netlify/scripts/hud` on production (Free plan). The `#nl-badge-frame` fails WCAG color-contrast in production Axe.
+
+Supported remediation (preferred over CSP tricks):
+
+1. Netlify UI → Project configuration → General → **Powered by Netlify badge** → Off (requires plan that allows disabling; see https://docs.netlify.com/manage/projects/powered-by-netlify-badge/ ).
+2. Redeploy is not required; change applies on next request.
+
+Umami (`analytics.opsdevco.de`) stays enabled; do not disable analytics for badge removal.
