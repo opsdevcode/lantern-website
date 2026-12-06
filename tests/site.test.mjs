@@ -56,8 +56,10 @@ test('visual system matches OpsDevCode product sites', () => {
   assert.match(css, /IBM Plex Sans/)
   assert.match(home, /mark-lantern\.svg/)
   assert.ok(
-    /hero-evidence-flow\.svg/.test(home) || /LANTERN \/ ENGINEERING INTELLIGENCE/.test(home),
-    'hero evidence diagram (file or inline SVG)',
+    /hero-evidence-flow\.svg/.test(home) ||
+      /CITED BRIEF/.test(home) ||
+      /intel-workbench/.test(home),
+    'hero intelligence visualization',
   )
 })
 
