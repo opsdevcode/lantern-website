@@ -55,6 +55,12 @@
   --elevated: #f7f4ed;
   --muted-paper: #e7e1d4;
   --ink: #1a1f1c;
+  --ink-deep: #121614;
+  --ink-surface: #1a1f1c;
+  --ink-elevated: #242a26;
+  --ink-rule: #3a423c;
+  --ink-text: #e8e4db;
+  --ink-muted: #9aa095;
   --secondary: #3f433f;
   --muted: #5c615a;
   --rule: #c9c2b3;
@@ -238,6 +244,70 @@ h3 {
     grid-template-columns: 1.15fr 0.85fr;
     align-items: end;
   }
+  .hero-dual {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    align-items: stretch;
+  }
+}
+.hero-dual .hero-copy-panel {
+  min-width: 0;
+  position: relative;
+  z-index: 2;
+}
+.intel-workbench {
+  min-width: 0;
+  border: 1px solid var(--ink-rule);
+  background: linear-gradient(180deg, var(--ink-elevated) 0%, var(--ink-deep) 100%);
+  padding: 1rem;
+  color: var(--ink-text);
+}
+.intel-workbench__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.65rem;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.intel-workbench__note {
+  margin-left: auto;
+}
+.intel-workbench__svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.intel-workbench__svg--mobile {
+  display: none;
+}
+@media (max-width: 767px) {
+  .intel-workbench__svg--desktop {
+    display: none;
+  }
+  .intel-workbench__svg--mobile {
+    display: block;
+  }
+}
+.intel-workbench__hint {
+  margin: 0.65rem 0 0;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
 }
 
 .panel {
@@ -341,6 +411,18 @@ footer.site {
 footer.site a {
   color: var(--family);
 }
+footer.site .site-footer__copy {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.65rem;
+  align-items: baseline;
+  max-width: 42rem;
+  line-height: 1.5;
+}
+footer.site .site-footer__copy .family {
+  flex-basis: 100%;
+  margin-top: 0.15rem;
+}
 
 .note {
   border-left: 3px solid var(--accent);
@@ -352,13 +434,36 @@ footer.site a {
 svg.diagram {
   width: 100%;
   height: auto;
-  background: var(--elevated);
-  border: 1px solid var(--rule);
+  display: block;
+  background: var(--ink-deep);
+  border: 1px solid var(--ink-rule);
+  margin: 1.25rem 0;
 }
 
 main.wrap {
   padding-top: clamp(1.5rem, 4vw, 2.5rem);
   padding-bottom: 1rem;
+}
+
+main.wrap > .kicker:first-child {
+  margin-top: 0;
+}
+main.wrap > h1 {
+  max-width: 24ch;
+}
+main.wrap > h1 + .lede,
+main.wrap > .kicker + h1 {
+  margin-top: 0.35rem;
+}
+main.wrap > .lede + * {
+  margin-top: 1rem;
+}
+
+.surface-ink {
+  border: 1px solid var(--ink-rule);
+  background: linear-gradient(180deg, var(--ink-elevated) 0%, var(--ink-deep) 100%);
+  color: var(--ink-text);
+  padding: 1rem;
 }
 
 fieldset {
