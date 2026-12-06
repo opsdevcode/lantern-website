@@ -1,0 +1,7 @@
+{
+  "name": "lantern-public",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/site.test.mjs"
+  }
+}

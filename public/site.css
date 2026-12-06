@@ -55,6 +55,12 @@
   --elevated: #f7f4ed;
   --muted-paper: #e7e1d4;
   --ink: #1a1f1c;
+  --ink-deep: #121614;
+  --ink-surface: #1a1f1c;
+  --ink-elevated: #242a26;
+  --ink-rule: #3a423c;
+  --ink-text: #e8e4db;
+  --ink-muted: #9aa095;
   --secondary: #3f433f;
   --muted: #5c615a;
   --rule: #c9c2b3;
@@ -250,10 +256,10 @@ h3 {
 }
 .intel-workbench {
   min-width: 0;
-  border: 1px solid #3a423c;
-  background: linear-gradient(180deg, #242a26 0%, #121614 100%);
+  border: 1px solid var(--ink-rule);
+  background: linear-gradient(180deg, var(--ink-elevated) 0%, var(--ink-deep) 100%);
   padding: 1rem;
-  color: #e8e4db;
+  color: var(--ink-text);
 }
 .intel-workbench__toolbar {
   display: flex;
@@ -265,7 +271,7 @@ h3 {
   font-size: 0.68rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #9aa095;
+  color: var(--ink-muted);
 }
 .intel-workbench__note {
   margin-left: auto;
@@ -291,7 +297,7 @@ h3 {
   font-size: 0.68rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #9aa095;
+  color: var(--ink-muted);
 }
 .visually-hidden {
   position: absolute;
@@ -405,6 +411,18 @@ footer.site {
 footer.site a {
   color: var(--family);
 }
+footer.site .site-footer__copy {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.65rem;
+  align-items: baseline;
+  max-width: 42rem;
+  line-height: 1.5;
+}
+footer.site .site-footer__copy .family {
+  flex-basis: 100%;
+  margin-top: 0.15rem;
+}
 
 .note {
   border-left: 3px solid var(--accent);
@@ -416,13 +434,36 @@ footer.site a {
 svg.diagram {
   width: 100%;
   height: auto;
-  background: var(--elevated);
-  border: 1px solid var(--rule);
+  display: block;
+  background: var(--ink-deep);
+  border: 1px solid var(--ink-rule);
+  margin: 1.25rem 0;
 }
 
 main.wrap {
   padding-top: clamp(1.5rem, 4vw, 2.5rem);
   padding-bottom: 1rem;
+}
+
+main.wrap > .kicker:first-child {
+  margin-top: 0;
+}
+main.wrap > h1 {
+  max-width: 24ch;
+}
+main.wrap > h1 + .lede,
+main.wrap > .kicker + h1 {
+  margin-top: 0.35rem;
+}
+main.wrap > .lede + * {
+  margin-top: 1rem;
+}
+
+.surface-ink {
+  border: 1px solid var(--ink-rule);
+  background: linear-gradient(180deg, var(--ink-elevated) 0%, var(--ink-deep) 100%);
+  color: var(--ink-text);
+  padding: 1rem;
 }
 
 fieldset {
