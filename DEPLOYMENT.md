@@ -1,62 +1,56 @@
 # lantern.opsdevco.de — production deployment
 
-## Root cause (2025-12 production drift)
+Same pattern as [opdevcode-website](https://github.com/opsdevcode/opdevcode-website): **Netlify continuous deployment** from GitHub is the only supported production publisher. **GitHub Actions** runs quality checks only (`quality` workflow).
 
-The Netlify site `e06fd825-64f0-4e67-ad3c-89fb2111f727` (hostname `lantern-opsdevco.netlify.app`, custom domain `lantern.opsdevco.de`) was **not** receiving builds from `opsdevcode/lantern-website` `main`.
+| Item | Value |
+|------|--------|
+| Repository | `opsdevcode/lantern-website` |
+| Production branch | `main` |
+| Netlify site | **lantern-opsdevco** (`e06fd825-64f0-4e67-ad3c-89fb2111f727`) |
+| Custom domain | `lantern.opsdevco.de` |
+| Build | `npm run build` (see `netlify.toml`) — writes `public/build-provenance.json` |
+| Publish | `public/` |
 
-Evidence:
+## Netlify project settings
 
-- GitHub Actions on this repo only ran the **quality** workflow (`node --test`). No deploy workflow existed.
-- Merged PRs #1 and #2 updated `main` (`5bcb453`, then `5217723`) but production continued to serve the pre-merge artifact (Roadmap nav, dark theme, `roadmap.html` 200).
-- The live site showed Netlify **Drop / manual-site** chrome, consistent with a one-time upload or Drop deploy rather than continuous Git publishing.
+1. [Netlify → lantern-opsdevco → Build & deploy](https://app.netlify.com/sites/lantern-opsdevco/configuration/deploys)
+2. **Repository:** `opsdevcode/lantern-website` (Netlify GitHub App on the `opsdevcode` org).
+3. **Production branch:** `main`.
+4. **Build command / publish directory:** leave blank to use `netlify.toml` (`command = "npm run build"`, `publish = "public"`).
+5. **Active builds** enabled. Do not use **Netlify Drop** or manual folder uploads on this site.
 
-**Intended source of truth:** `https://github.com/opsdevcode/lantern-website` branch **`main`**, publish directory **`public/`** (see `netlify.toml`).
+If linking fails (*Host key verification failed*, *Unable to access repository*): disconnect and re-link the repo, or ask a Netlify team owner to grant the GitHub App access to `lantern-website`.
 
-## Reproducible deployment
+## Provenance
 
-### Primary — Netlify Git link (same pattern as opsdevco.de)
+Netlify sets `COMMIT_REF` to the built commit. The build step must emit:
 
-No GitHub Actions secrets are required. Netlify pulls `main` using the **Netlify GitHub App** on the `opsdevcode` org (already installed).
+```json
+{
+  "commit": "<40-char lowercase git sha>",
+  "built_at": "<ISO8601>",
+  "source": "opsdevcode/lantern-website",
+  "branch": "main",
+  "publisher": "netlify-git"
+}
+```
 
-Site: **lantern-opsdevco** (`e06fd825-64f0-4e67-ad3c-89fb2111f727`).
+`GET https://lantern.opsdevco.de/build-provenance.json` after production deploy — compare `commit` to `git rev-parse origin/main`.
 
-The site may already list `opsdevcode/lantern-website` under continuous deployment while **production is still a manual/Drop deploy**. If a Git build fails with *Host key verification failed* or *Unable to access repository*, the link is stale — reconnect it:
-
-1. [Netlify → lantern-opsdevco](https://app.netlify.com/sites/lantern-opsdevco/configuration/deploys) → **Project configuration** → **Build & deploy** → **Continuous deployment**.
-2. Under **Repository**, choose **Manage repository** → **Disconnect**, then **Link repository** → **GitHub** → `opsdevcode/lantern-website`.
-3. **Production branch:** `main`. **Build command:** leave empty so `netlify.toml` runs `npm run build`, or set `npm run build` explicitly. **Publish directory:** `public`.
-4. Confirm **Build status** is **Active builds** (not stopped).
-5. **Deploys** → **Trigger deploy** → **Clear cache and deploy site**.
-
-After a successful Git deploy, production should match `main` (paper theme, no Roadmap in nav; `/roadmap` 404 per `netlify.toml`). Do not use **Netlify Drop** or drag-and-drop uploads on this site — manual deploys pin the old dark artifact and hide Git drift.
-
-Verify (local or after deploy):
+## Verify after deploy
 
 ```bash
 EXPECTED_COMMIT_SHA="$(git rev-parse origin/main)" node scripts/verify-production.mjs
 npm run test:a11y:production
+npm run screenshots:production -- screenshots/production-after
 ```
 
-CI passes the workflow’s exact `github.sha` as `EXPECTED_COMMIT_SHA` and fails if live `build-provenance.json` does not match.
-
-### Production publisher — GitHub Actions
-
-Workflow: `.github/workflows/deploy-netlify.yml` (push to `main` or `workflow_dispatch` **on `main` only**).
-
-Repository secrets: `NETLIFY_AUTH_TOKEN`, `NETLIFY_SITE_ID` = `e06fd825-64f0-4e67-ad3c-89fb2111f727`.
-
-Netlify action pin: `nwtgck/actions-netlify@4cbaf4c08f1a7bfa537d6113472ef4424e4eb654` (v3.0).
-
-## Provenance
-
-`GET https://lantern.opsdevco.de/build-provenance.json` after a successful deploy should return:
-
-```json
-{"commit":"<40-char git sha>","built_at":"<ISO8601>"}
-```
-
-Compare `commit` to `git rev-parse origin/main`.
+Deploy previews: `https://deploy-preview-<pr>--lantern-opsdevco.netlify.app/build-provenance.json` should list the PR head commit (`COMMIT_REF`).
 
 ## Rollback
 
-Redeploy a previous Git commit via Netlify **Deploys** (Git-connected) or re-run the GitHub Actions deploy workflow on an earlier SHA. Do not re-upload static folders by hand.
+In Netlify **Deploys**, publish an earlier **Git-backed** deploy for `main`. Do not re-upload static folders.
+
+## Legacy (retire after Git cutover)
+
+`.github/workflows/deploy-netlify.yml` is a duplicate publisher and should be removed once production provenance is verified on Netlify Git-only deploys.

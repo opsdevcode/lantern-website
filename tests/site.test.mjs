@@ -105,5 +105,7 @@ test('navigation uses pretty paths that the redirect file serves', () => {
   assert.match(redirects, /\/roadmap  \/404\.html  404/)
   assert.match(redirects, /\/roadmap\.html  \/404\.html  404/)
   assert.match(home, /data-website-id="6c6e827e-317a-49ba-a2ab-fbac63ef7b6b"/)
-  assert.match(readFileSync('netlify.toml', 'utf8'), /publish = "public"/)
+  const netlify = readFileSync('netlify.toml', 'utf8')
+  assert.match(netlify, /publish = "public"/)
+  assert.match(netlify, /command = "npm run build"/)
 })
