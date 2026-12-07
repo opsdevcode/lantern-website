@@ -1,7 +1,11 @@
 # Publish only public/. Tests, docs, and CI stay off the site.
 # Analytics uses the existing Umami website id. Hostname is the page URL.
 [build]
+  command = "npm run build"
   publish = "public"
+
+[build.environment]
+  NODE_VERSION = "22"
 
 [[redirects]]
   from = "/technology"
