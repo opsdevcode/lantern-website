@@ -51,6 +51,14 @@ Deploy previews: `https://deploy-preview-<pr>--lantern-opsdevco.netlify.app/buil
 
 In Netlify **Deploys**, publish an earlier **Git-backed** deploy for `main`. Do not re-upload static folders.
 
-## Legacy (retire after Git cutover)
+## Netlify badge and production Axe
 
-`.github/workflows/deploy-netlify.yml` is a duplicate publisher and should be removed once production provenance is verified on Netlify Git-only deploys.
+Disable the injected Netlify promotional HUD so production Axe is not polluted by third-party UI:
+
+```bash
+netlify api updateSite --data '{"site_id":"e06fd825-64f0-4e67-ad3c-89fb2111f727","body":{"built_with_badge_enabled":false}}'
+```
+
+Or in the UI: **Site configuration → General → Site details → Disable Netlify badge**.
+
+GitHub Actions does not publish production; only the `quality` workflow runs on pull requests and `main`.
