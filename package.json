@@ -2,6 +2,16 @@
   "name": "lantern-public",
   "private": true,
   "scripts": {
-    "test": "node --test tests/site.test.mjs"
+    "build": "node scripts/write-build-provenance.mjs",
+    "test": "node --test tests/site.test.mjs",
+    "test:a11y": "node scripts/run-axe.mjs",
+    "test:a11y:production": "node scripts/run-axe-production.mjs",
+    "screenshots": "node scripts/capture-screenshots.mjs",
+    "screenshots:production": "node scripts/capture-production-screenshots.mjs",
+    "verify:production": "node scripts/verify-production.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "playwright": "^1.49.1"
   }
 }
