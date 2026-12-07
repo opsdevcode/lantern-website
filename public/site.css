@@ -109,6 +109,11 @@ a:hover {
   color: var(--accent-hover);
 }
 
+main a:not(.btn):not(.quiet) {
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
 .skip {
   position: absolute;
   top: -5rem;
