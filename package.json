@@ -2,7 +2,7 @@
   "name": "lantern-public",
   "private": true,
   "scripts": {
-    "build": "node scripts/write-build-provenance.mjs",
+    "build": "node scripts/sync-ecosystem-chrome.mjs && node scripts/write-build-provenance.mjs",
     "test": "node --test tests/*.test.mjs",
     "test:a11y": "node scripts/run-axe.mjs",
     "test:a11y:production": "node scripts/run-axe-production.mjs",

@@ -80,12 +80,11 @@ test('dual-surface tokens and layout drift guards', () => {
 
 test('interior pages share the standard site footer', () => {
   const snippet = /Fixture demonstrations are labeled/
-  const company = /class="family" href="https:\/\/opsdevco\.de">OpsDevCode company site<\/a>/
   for (const name of pages) {
     const html = read(name)
     assert.match(html, snippet, name)
-    assert.match(html, company, name)
     assert.match(html, /site-footer__copy/, name)
+    assert.match(html, /site-footer__ecosystem/, name)
   }
 })
 
