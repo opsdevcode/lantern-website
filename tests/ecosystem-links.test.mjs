@@ -37,7 +37,8 @@ test('ecosystem chrome templates emit plain anchors for every registry href', ()
   }
   assert.match(switcher, /aria-label="OpsDevCode ecosystem"/)
   assert.match(switcher, /aria-current="page">Lantern</)
-  assert.match(footer, /aria-label="OpsDevCode ecosystem"/)
+  assert.match(footer, /aria-label="OpsDevCode ecosystem footer"/)
+  assert.equal((footer.match(/aria-label="OpsDevCode ecosystem"/) || []).length, 0)
 })
 
 test('published pages include ecosystem switcher and footer hrefs', () => {
